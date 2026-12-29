@@ -68,6 +68,9 @@ class Validation implements \Stringable
         return $text;
     }
 
+    /**
+     * @param string[] $removedChars
+     */
     public function integer(
         mixed $value,
         string $label,
@@ -103,6 +106,9 @@ class Validation implements \Stringable
         return $integer;
     }
 
+    /**
+     * @param string[] $removedChars
+     */
     public function decimal(
         mixed $value,
         string $label,
@@ -165,6 +171,11 @@ class Validation implements \Stringable
         return $boolean ?? $this->invalidValue($label);
     }
 
+    /**
+     * @param null|array<int|string> $allowedKeys
+     *
+     * @return null|array<mixed>
+     */
     public function array(
         mixed $value,
         string $label,
@@ -197,6 +208,9 @@ class Validation implements \Stringable
         return $value;
     }
 
+    /**
+     * @param null|string[] $allowedExtensions
+     */
     public function file(
         mixed $value,
         string $label,
@@ -255,6 +269,9 @@ class Validation implements \Stringable
         return $enumClass::tryFrom($code) ?? $this->invalidValue($label);
     }
 
+    /**
+     * @param array<mixed> $value
+     */
     private function exceedsDepth(array $value, int $maxDepth): bool
     {
         foreach ($value as $item) {
@@ -266,6 +283,9 @@ class Validation implements \Stringable
         return false;
     }
 
+    /**
+     * @param string[] $removedChars
+     */
     private function removeChars(mixed $value, array $removedChars): mixed
     {
         if (!is_string($value) || [] === $removedChars) {

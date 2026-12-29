@@ -27,6 +27,9 @@ final class ValidationTest extends TestCase
         $this->verifierAccepte('text', $valeur, $attendu);
     }
 
+    /**
+     * @return list<array{mixed, string}>
+     */
     public static function textAccepte(): array
     {
         return [
@@ -41,6 +44,9 @@ final class ValidationTest extends TestCase
         $this->verifierRefuse('text', $valeur);
     }
 
+    /**
+     * @return list<array{mixed}>
+     */
     public static function textRefuse(): array
     {
         return [
@@ -58,6 +64,9 @@ final class ValidationTest extends TestCase
         $this->verifierAccepte('integer', $valeur, $attendu);
     }
 
+    /**
+     * @return list<array{mixed, int}>
+     */
     public static function integerAccepte(): array
     {
         return [
@@ -74,6 +83,9 @@ final class ValidationTest extends TestCase
         $this->verifierRefuse('integer', $valeur);
     }
 
+    /**
+     * @return list<array{mixed}>
+     */
     public static function integerRefuse(): array
     {
         return [
@@ -92,6 +104,9 @@ final class ValidationTest extends TestCase
         $this->verifierAccepte('decimal', $valeur, $attendu);
     }
 
+    /**
+     * @return list<array{mixed, float}>
+     */
     public static function decimalAccepte(): array
     {
         return [
@@ -113,6 +128,9 @@ final class ValidationTest extends TestCase
         $this->verifierRefuse('decimal', $valeur);
     }
 
+    /**
+     * @return list<array{mixed}>
+     */
     public static function decimalRefuse(): array
     {
         return [
@@ -132,6 +150,9 @@ final class ValidationTest extends TestCase
         $this->verifierAccepte('boolean', $valeur, $attendu);
     }
 
+    /**
+     * @return list<array{mixed, bool}>
+     */
     public static function booleanAccepte(): array
     {
         return [
@@ -158,6 +179,9 @@ final class ValidationTest extends TestCase
         $this->verifierRefuse('boolean', $valeur);
     }
 
+    /**
+     * @return list<array{mixed}>
+     */
     public static function booleanRefuse(): array
     {
         return [
@@ -168,12 +192,18 @@ final class ValidationTest extends TestCase
         ];
     }
 
+    /**
+     * @param array<mixed> $attendu
+     */
     #[DataProvider('arrayAccepte')]
     public function testArrayAccepte(mixed $valeur, array $attendu): void
     {
         $this->verifierAccepte('array', $valeur, $attendu);
     }
 
+    /**
+     * @return list<array{mixed, array<mixed>}>
+     */
     public static function arrayAccepte(): array
     {
         return [
@@ -188,6 +218,9 @@ final class ValidationTest extends TestCase
         $this->verifierRefuse('array', $valeur);
     }
 
+    /**
+     * @return list<array{mixed}>
+     */
     public static function arrayRefuse(): array
     {
         return [
@@ -196,6 +229,9 @@ final class ValidationTest extends TestCase
         ];
     }
 
+    /**
+     * @param array<mixed> $valeur
+     */
     #[DataProvider('arrayMaxDepthAccepte')]
     public function testArrayMaxDepthAccepte(array $valeur, int $maxDepth): void
     {
@@ -205,6 +241,9 @@ final class ValidationTest extends TestCase
         $this->assertFalse($validation->hasErrors());
     }
 
+    /**
+     * @return list<array{array<mixed>, int}>
+     */
     public static function arrayMaxDepthAccepte(): array
     {
         return [
@@ -216,6 +255,9 @@ final class ValidationTest extends TestCase
         ];
     }
 
+    /**
+     * @param array<mixed> $valeur
+     */
     #[DataProvider('arrayMaxDepthRefuse')]
     public function testArrayMaxDepthRefuse(array $valeur, int $maxDepth): void
     {
@@ -226,6 +268,9 @@ final class ValidationTest extends TestCase
         $this->assertSame([self::INVALIDE], $validation->getErrors()->toArray());
     }
 
+    /**
+     * @return list<array{array<mixed>, int}>
+     */
     public static function arrayMaxDepthRefuse(): array
     {
         return [
@@ -258,6 +303,9 @@ final class ValidationTest extends TestCase
         $this->verifierRefuse('file', $valeur);
     }
 
+    /**
+     * @return list<array{mixed}>
+     */
     public static function fileRefuse(): array
     {
         return [
@@ -408,6 +456,9 @@ final class ValidationTest extends TestCase
         $this->assertFalse($validation->hasErrors());
     }
 
+    /**
+     * @return list<array{string, mixed, null|float|int, null|float|int, float|int}>
+     */
     public static function bornesAccepte(): array
     {
         return [
@@ -429,6 +480,9 @@ final class ValidationTest extends TestCase
         $this->assertSame([self::INVALIDE], $validation->getErrors()->toArray());
     }
 
+    /**
+     * @return list<array{string, mixed, null|float|int, null|float|int}>
+     */
     public static function bornesRefuse(): array
     {
         return [
@@ -450,6 +504,10 @@ final class ValidationTest extends TestCase
         $this->assertSame([self::INVALIDE], $validation->getErrors()->toArray());
     }
 
+    /**
+     * @param array<mixed>      $valeur
+     * @param array<int|string> $clesAutorisees
+     */
     #[DataProvider('arrayAllowedKeysAccepte')]
     public function testArrayAllowedKeysAccepte(array $valeur, array $clesAutorisees): void
     {
@@ -459,6 +517,9 @@ final class ValidationTest extends TestCase
         $this->assertFalse($validation->hasErrors());
     }
 
+    /**
+     * @return list<array{array<mixed>, array<int|string>}>
+     */
     public static function arrayAllowedKeysAccepte(): array
     {
         return [
@@ -467,6 +528,10 @@ final class ValidationTest extends TestCase
         ];
     }
 
+    /**
+     * @param array<mixed>      $valeur
+     * @param array<int|string> $clesAutorisees
+     */
     #[DataProvider('arrayAllowedKeysRefuse')]
     public function testArrayAllowedKeysRefuse(array $valeur, array $clesAutorisees): void
     {
@@ -476,6 +541,9 @@ final class ValidationTest extends TestCase
         $this->assertSame([self::INVALIDE], $validation->getErrors()->toArray());
     }
 
+    /**
+     * @return list<array{array<mixed>, array<int|string>}>
+     */
     public static function arrayAllowedKeysRefuse(): array
     {
         return [
@@ -484,6 +552,9 @@ final class ValidationTest extends TestCase
         ];
     }
 
+    /**
+     * @param string[] $extensions
+     */
     #[DataProvider('fileAllowedExtensionsAccepte')]
     public function testFileAllowedExtensionsAccepte(string $nom, array $extensions): void
     {
@@ -494,6 +565,9 @@ final class ValidationTest extends TestCase
         $this->assertFalse($validation->hasErrors());
     }
 
+    /**
+     * @return list<array{string, string[]}>
+     */
     public static function fileAllowedExtensionsAccepte(): array
     {
         return [
@@ -511,6 +585,9 @@ final class ValidationTest extends TestCase
         $this->assertSame([self::INVALIDE], $validation->getErrors()->toArray());
     }
 
+    /**
+     * @return list<array{null|string}>
+     */
     public static function fileAllowedExtensionsRefuse(): array
     {
         return [
@@ -538,6 +615,9 @@ final class ValidationTest extends TestCase
         $this->assertSame([self::INVALIDE], $validation->getErrors()->toArray());
     }
 
+    /**
+     * @return list<array{null|int}>
+     */
     public static function fileMaxSizeRefuse(): array
     {
         return [
@@ -555,6 +635,9 @@ final class ValidationTest extends TestCase
         $this->assertFalse($validation->hasErrors());
     }
 
+    /**
+     * @return list<array{mixed, FakeEnum}>
+     */
     public static function enumAccepte(): array
     {
         return [
@@ -572,6 +655,9 @@ final class ValidationTest extends TestCase
         $this->assertSame([self::INVALIDE], $validation->getErrors()->toArray());
     }
 
+    /**
+     * @return list<array{mixed}>
+     */
     public static function enumRefuse(): array
     {
         return [
@@ -597,6 +683,9 @@ final class ValidationTest extends TestCase
         $this->assertFalse($validation->hasErrors());
     }
 
+    /**
+     * @return list<array{mixed}>
+     */
     public static function valeursVides(): array
     {
         return [
