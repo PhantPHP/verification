@@ -1,0 +1,60 @@
+name: Test
+
+concurrency:
+  group: testing-${{ github.head_ref }}
+  cancel-in-progress: true
+
+on:
+  pull_request:
+    branches: [ "main", "staging" ]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Check for debug functions
+        run: |
+          if grep -rEn "var_dump\(|var_export\(|exit;|die;" app/; then
+            echo "::error::Debug functions found in the code!"
+            exit 1
+          fi
+
+      - name: Setup PHP
+        id: setup-php
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          
+      - name: Validate composer.json and composer.lock
+        run: composer validate --strict
+
+      - name: Cache Composer packages
+        id: composer-cache
+        uses: actions/cache@v3
+        with:
+          path: .package
+          key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-php-
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+
+      - name: Run linter suite
+        run: PHP_CS_FIXER_IGNORE_ENV=1 .package/bin/php-cs-fixer fix -v --dry-run
+
+      - name: Run analyse suite
+        run: composer run analyse
+
+      - name: Run test suite
+        env:
+            XDEBUG_MODE: coverage
+        run: .package/bin/phpunit
