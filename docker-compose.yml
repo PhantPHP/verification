@@ -1,6 +1,0 @@
-services:
-  composer:
-    container_name: composer
-    image: composer:latest
-    volumes:
-      - ./:/app # Monte le répertoire de l'application (le répertoire actuel) dans le conteneur
